@@ -1,0 +1,55 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // 1. User Profiles Collection: users/{uid}
+    match /users/{uid} {
+      // Anyone logged in can view user profiles
+      allow read: if isAuthenticated();
+      // Users can only create or update their own profile document
+      allow create, update: if isOwner(uid);
+    }
+
+    // 2. Marketplace Items Collection: items/{itemId}
+    match /items/{itemId} {
+      // Any authenticated student can browse items
+      allow read: if isAuthenticated();
+      
+      // Logged in user can create a listing, provided they are set as sellerId
+      allow create: if isAuthenticated() 
+        && request.resource.data.sellerId == request.auth.uid;
+      
+      // Only the seller can update (e.g. mark as sold/available) or delete their listing
+      allow update, delete: if isAuthenticated() 
+        && resource.data.sellerId == request.auth.uid;
+    }
+
+    // 3. Direct Message Conversations: chats/{chatId}
+    match /chats/{chatId} {
+      // Only participants in the conversation array can read or write thread metadata
+      allow read, update: if isAuthenticated() 
+        && request.auth.uid in resource.data.participants;
+        
+      allow create: if isAuthenticated() 
+        && request.auth.uid in request.resource.data.participants;
+
+      // 4. Messages Subcollection: chats/{chatId}/messages/{messageId}
+      match /messages/{messageId} {
+        // Enforce that only the two participants in the parent chat thread can read or send messages
+        allow read, create: if isAuthenticated() 
+          && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+      }
+    }
+
+  }
+}

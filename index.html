@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Market | Student Marketplace & Buyer-Seller DMs</title>
+  <meta name="description" content="A student marketplace for buying and selling textbooks, calculators, notes, and PYQs with direct messaging.">
+  
+  <!-- Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="paper-theme">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header id="main-nav" class="nav-header hidden">
+    <div class="nav-container">
+      <div class="nav-brand" id="brand-logo">
+        <span class="brand-stamp">CAMPUS</span>
+        <span class="brand-text">Market</span>
+        <span class="badge-tag">STUDENT HUB</span>
+      </div>
+
+      <nav class="nav-links">
+        <button type="button" id="nav-marketplace-btn" class="nav-btn active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Marketplace
+        </button>
+        <button type="button" id="nav-messages-btn" class="nav-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          Messages
+          <span id="unread-badge" class="badge-count hidden">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-user-actions">
+        <button type="button" id="open-sell-modal-btn" class="btn btn-accent btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          + Sell Item
+        </button>
+        <div class="user-profile-chip" id="user-chip">
+          <span class="user-avatar" id="user-avatar-initials">U</span>
+          <div class="user-meta">
+            <span class="user-name" id="user-display-name">Loading...</span>
+            <span class="user-college" id="user-display-college">Campus</span>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-outline btn-sm" title="Log Out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NOTIFICATION TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ==================== VIEW 1: AUTHENTICATION (LOGIN / SIGNUP) ==================== -->
+  <main id="auth-view" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <span class="stamp-lg">CAMPUS MARKET</span>
+          <div class="stamp-subtitle">Official Student Trading Desk</div>
+        </div>
+        <p class="auth-desc">Buy and sell used notes, calculators, textbooks, and PYQs with verified campus peers.</p>
+      </div>
+
+      <!-- Auth Mode Tabs -->
+      <div class="auth-tabs">
+        <button type="button" id="tab-login-btn" class="auth-tab active">Log In</button>
+        <button type="button" id="tab-signup-btn" class="auth-tab">Create Account</button>
+      </div>
+
+      <!-- Form: Log In -->
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label for="login-email">Student Email</label>
+          <input type="email" id="login-email" class="form-input" placeholder="e.g. student@college.edu" required>
+        </div>
+        <div class="form-group">
+          <div class="label-row">
+            <label for="login-password">Password</label>
+            <a href="#" id="forgot-password-link" class="link-muted">Forgot password?</a>
+          </div>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">
+          Log In to Campus Market
+        </button>
+      </form>
+
+      <!-- Form: Sign Up -->
+      <form id="signup-form" class="auth-form hidden">
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" class="form-input" placeholder="Alex Morgan" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-state">1. Select State (India) *</label>
+          <select id="signup-state" class="select-input" required>
+            <option value="" disabled selected>-- Select State in India --</option>
+            <option value="Telangana">Telangana</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Delhi NCR">Delhi NCR</option>
+            <option value="West Bengal">West Bengal</option>
+            <option value="Gujarat">Gujarat</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Punjab / Chandigarh">Punjab / Chandigarh</option>
+            <option value="Other State">✏️ Other State (type below)</option>
+          </select>
+          <div id="other-state-group" style="display:none; margin-top:8px; animation: fadeSlideIn 0.25s ease;">
+            <input type="text" id="signup-state-other" class="form-input" placeholder="Type your state name..." style="margin-top:0;">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signup-city">2. Select City *</label>
+          <select id="signup-city" class="select-input" required disabled>
+            <option value="" disabled selected>-- Select State First --</option>
+          </select>
+          <div id="other-city-group" style="display:none; margin-top:8px; animation: fadeSlideIn 0.25s ease;">
+            <input type="text" id="signup-city-other" class="form-input" placeholder="Type your city name..." style="margin-top:0;">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signup-college">3. Select College / University *</label>
+          <select id="signup-college" class="select-input" required disabled>
+            <option value="" disabled selected>-- Select City First --</option>
+          </select>
+          <div id="other-college-group" style="display:none; margin-top:8px; animation: fadeSlideIn 0.25s ease;">
+            <input type="text" id="signup-college-other" class="form-input" placeholder="Type your college / university name..." style="margin-top:0;">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Campus Email Address</label>
+          <input type="email" id="signup-email" class="form-input" placeholder="alex@college.edu" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password (min 6 chars, 1 special character)</label>
+          <input type="password" id="signup-password" class="form-input" placeholder="e.g. Pass@123" minlength="6" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-confirm-password">Confirm Password</label>
+          <input type="password" id="signup-confirm-password" class="form-input" placeholder="Re-enter password" minlength="6" required>
+        </div>
+        <button type="submit" id="signup-submit-btn" class="btn btn-accent btn-block">
+          Create Student Account
+        </button>
+      </form>
+
+      <!-- Firebase Setup Config Banner / Help -->
+      <div id="firebase-status-banner" class="firebase-banner">
+        <div class="banner-icon">💡</div>
+        <div class="banner-text">
+          <strong>Firebase Connection Status:</strong>
+          <span id="firebase-status-text">Checking configuration...</span>
+        </div>
+        <button type="button" id="open-config-modal-btn" class="btn btn-link btn-xs">Configure Firebase</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: MARKETPLACE / BROWSE ==================== -->
+  <main id="marketplace-view" class="main-content hidden">
+    <div class="container">
+      
+      <!-- Banner / Search Section -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <h1 class="hero-title">Browse Student Listings</h1>
+          <p class="hero-subtitle">Find affordable study gear or sell your used items to campus peers.</p>
+          
+          <!-- Search Bar -->
+          <div class="search-box">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search-input" placeholder="Search by title, author, or description (e.g. TI-84, Physics notes)..." class="search-input">
+            <button type="button" id="clear-search-btn" class="btn-icon hidden" title="Clear Search">✕</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Filter Chips & Status Toggle -->
+      <section class="filter-bar">
+        <div class="categories-wrapper">
+          <span class="filter-label">Categories:</span>
+          <div class="category-chips" id="category-chips">
+            <button type="button" class="chip active" data-category="All">All Items</button>
+            <button type="button" class="chip" data-category="Notes">Notes</button>
+            <button type="button" class="chip" data-category="Calculator">Calculator</button>
+            <button type="button" class="chip" data-category="Textbook">Textbook</button>
+            <button type="button" class="chip" data-category="Previous Year Question Paper (PYQ)">PYQ</button>
+            <button type="button" class="chip" data-category="Other">Other</button>
+          </div>
+        </div>
+
+        <div class="status-filter-wrapper">
+          <label for="status-filter-select" class="filter-label">Show:</label>
+          <select id="status-filter-select" class="select-input">
+            <option value="available">Available Only</option>
+            <option value="all">All Listings (incl. Sold)</option>
+            <option value="mine">My Listings</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Listings Grid Header -->
+      <div class="grid-header">
+        <div class="results-count" id="results-count-text">Showing listings...</div>
+      </div>
+
+      <!-- Listings Grid Container -->
+      <section class="listings-grid" id="listings-grid">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Fetching campus listings...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 3: MESSAGES (DM INBOX) ==================== -->
+  <main id="messages-view" class="main-content hidden">
+    <div class="container inbox-container">
+      <div class="inbox-card">
+        
+        <!-- Left Pane: Conversation List -->
+        <aside class="inbox-sidebar" id="inbox-sidebar">
+          <div class="sidebar-header">
+            <h2>Direct Messages</h2>
+            <span class="inbox-count" id="conversation-count-badge">0 chats</span>
+          </div>
+
+          <div class="chat-list" id="chat-list">
+            <div class="loading-state">
+              <div class="spinner"></div>
+              <p>Loading messages...</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Pane: Active Chat Window -->
+        <section class="chat-main" id="chat-main">
+          
+          <!-- Empty State (No Chat Selected) -->
+          <div id="no-chat-selected" class="chat-empty-state">
+            <div class="empty-icon">💬</div>
+            <h3>Your Messages</h3>
+            <p>Select a conversation from the sidebar or click "Message Seller" on any item in the marketplace.</p>
+          </div>
+
+          <!-- Active Chat Window (Hidden until conversation selected) -->
+          <div id="active-chat-window" class="active-chat-container hidden">
+            
+            <!-- Chat Header -->
+            <div class="chat-header">
+              <button type="button" id="mobile-back-to-inbox-btn" class="btn btn-icon btn-outline mobile-only-btn" title="Back to Inbox">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <div class="chat-user-info">
+                <div class="user-avatar" id="chat-other-avatar">?</div>
+                <div>
+                  <h3 id="chat-other-name" class="chat-title-name">Seller Name</h3>
+                  <div class="chat-item-context" id="chat-item-context">Re: Listing Title</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Messages Thread Body -->
+            <div class="messages-thread" id="messages-thread">
+            </div>
+
+            <!-- Chat Input Footer -->
+            <form id="send-message-form" class="chat-footer">
+              <input type="text" id="message-input" class="message-input" placeholder="Type your message to seller..." autocomplete="off" required>
+              <button type="submit" id="send-message-btn" class="btn btn-accent btn-send">
+                <span>Send</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </form>
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL 1: POST A NEW ITEM ==================== -->
+  <div id="sell-item-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Post an Item for Sale</h2>
+        <button type="button" class="close-modal-btn" data-close-modal="sell-item-modal">✕</button>
+      </div>
+      <form id="sell-item-form" class="modal-body">
+        <div class="form-group">
+          <label for="item-title">Item Title *</label>
+          <input type="text" id="item-title" class="form-input" placeholder="e.g. TI-84 Plus CE Graphing Calculator" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="item-category">Category *</label>
+            <select id="item-category" class="select-input" required>
+              <option value="Notes">Notes</option>
+              <option value="Calculator">Calculator</option>
+              <option value="Textbook">Textbook</option>
+              <option value="Previous Year Question Paper (PYQ)">Previous Year Question Paper (PYQ)</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="item-price">Price ($USD) * <small>(0 = Free)</small></label>
+            <input type="number" id="item-price" class="form-input" min="0" step="0.5" placeholder="0 or 25.00" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="item-description">Item Description *</label>
+          <textarea id="item-description" class="form-textarea" rows="4" placeholder="Describe the item condition, course code, author, edition, or pickup details..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="item-image-url">Image URL (Optional)</label>
+          <input type="url" id="item-image-url" class="form-input" placeholder="https://example.com/item-photo.jpg (Leave blank for default category icon)">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="sell-item-modal">Cancel</button>
+          <button type="submit" id="submit-item-btn" class="btn btn-accent">Publish Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ITEM DETAIL & MESSAGE ACTION ==================== -->
+  <div id="item-detail-modal" class="modal-overlay hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <span class="category-badge" id="detail-category-badge">Category</span>
+        <button type="button" class="close-modal-btn" data-close-modal="item-detail-modal">✕</button>
+      </div>
+
+      <div class="modal-body detail-body">
+        <div class="detail-grid">
+          
+          <div class="detail-media">
+            <img id="detail-image" src="" alt="Listing photo" class="detail-img">
+            <div id="detail-price-tag" class="stamped-price">$0</div>
+          </div>
+
+          <div class="detail-content">
+            <h2 id="detail-title" class="detail-title">Item Title</h2>
+            
+            <div class="seller-info-card">
+              <span class="seller-avatar" id="detail-seller-avatar">S</span>
+              <div>
+                <div class="seller-name" id="detail-seller-name">Seller Name</div>
+                <div class="seller-status" id="detail-status-badge">Available</div>
+              </div>
+            </div>
+
+            <div class="detail-desc-box">
+              <span class="desc-heading">Description & Condition:</span>
+              <p id="detail-description" class="desc-text">Item description will appear here...</p>
+            </div>
+
+            <div class="detail-date" id="detail-post-date">Posted on --</div>
+
+            <div class="detail-actions" id="detail-actions-container">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: FORGOT PASSWORD ==================== -->
+  <div id="reset-password-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Reset Password</h2>
+        <button type="button" class="close-modal-btn" data-close-modal="reset-password-modal">✕</button>
+      </div>
+      <form id="reset-password-form" class="modal-body">
+        <p class="form-help">Enter your registered campus email address and we will send you a password reset link.</p>
+        <div class="form-group">
+          <label for="reset-email">Student Email</label>
+          <input type="email" id="reset-email" class="form-input" placeholder="student@college.edu" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="reset-password-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Reset Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: FIREBASE CONFIG SETUP ==================== -->
+  <div id="firebase-config-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Firebase Project Configuration</h2>
+        <button type="button" class="close-modal-btn" data-close-modal="firebase-config-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="form-help">
+          To connect your own Firebase Auth and Firestore database, paste your credentials below or edit <code>js/firebase-config.js</code>.
+        </p>
+        <form id="firebase-config-form">
+          <div class="form-group">
+            <label for="cfg-apiKey">API Key (apiKey)</label>
+            <input type="text" id="cfg-apiKey" class="form-input" placeholder="AIzaSy..." required>
+          </div>
+          <div class="form-group">
+            <label for="cfg-authDomain">Auth Domain (authDomain)</label>
+            <input type="text" id="cfg-authDomain" class="form-input" placeholder="your-app.firebaseapp.com" required>
+          </div>
+          <div class="form-group">
+            <label for="cfg-projectId">Project ID (projectId)</label>
+            <input type="text" id="cfg-projectId" class="form-input" placeholder="your-app-id" required>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" id="cfg-use-demo-btn" class="btn btn-outline">Use Demo / Sandbox Mode</button>
+            <button type="submit" class="btn btn-accent">Save & Connect Firebase</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Script Module to ensure zero CORS errors when double-clicking index.html via file:// -->
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { 
+      getAuth, 
+      createUserWithEmailAndPassword, 
+      signInWithEmailAndPassword, 
+      signOut, 
+      sendPasswordResetEmail,
+      onAuthStateChanged 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { 
+      getFirestore, 
+      collection, 
+      doc, 
+      setDoc, 
+      getDoc, 
+      addDoc, 
+      updateDoc, 
+      onSnapshot, 
+      query, 
+      where, 
+      orderBy 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const STORAGE_CONFIG_KEY = "campus_market_firebase_config";
+    const DEMO_USER_KEY = "campus_market_demo_user";
+    const DEMO_ITEMS_KEY = "campus_market_demo_items";
+    const DEMO_CHATS_KEY = "campus_market_demo_chats";
+    const DEMO_MSGS_PREFIX = "campus_market_demo_msgs_";
+
+    function getStoredFirebaseConfig() {
+      const custom = localStorage.getItem(STORAGE_CONFIG_KEY);
+      if (custom) {
+        try { return JSON.parse(custom); } catch(e) {}
+      }
+      return {
+        apiKey: "YOUR_FIREBASE_API_KEY",
+        authDomain: "campus-market-app.firebaseapp.com",
+        projectId: "campus-market-app",
+        storageBucket: "campus-market-app.appspot.com",
+        messagingSenderId: "123456789012",
+        appId: "1:123456789012:web:abcdef123456"
+      };
+    }
+
+    function isFirebaseConfigured() {
+      const cfg = getStoredFirebaseConfig();
+      return cfg && cfg.apiKey && !cfg.apiKey.includes("YOUR_FIREBASE");
+    }
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let isDemoMode = !isFirebaseConfigured();
+
+    if (isFirebaseConfigured()) {
+      try {
+        const firebaseConfig = getStoredFirebaseConfig();
+        app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+        auth = getAuth(app);
+        db = getFirestore(app);
+      } catch (err) {
+        isDemoMode = true;
+      }
+    }
+
+    let currentUser = null;
+    let userProfile = null;
+    let currentView = "auth";
+    let allListings = [];
+    let activeCategory = "All";
+    let activeSearchQuery = "";
+    let activeStatusFilter = "available";
+    let selectedDetailItem = null;
+    let currentActiveChatId = null;
+    let userConversations = [];
+
+    let unsubscribeMarketplace = null;
+    let unsubscribeChats = null;
+    let unsubscribeMessages = null;
+
+    const CATEGORY_PLACEHOLDERS = {
+      "Notes": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=600&auto=format&fit=crop&q=80",
+      "Calculator": "https://images.unsplash.com/photo-1611125832047-1d7ad1e8e48b?w=600&auto=format&fit=crop&q=80",
+      "Textbook": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80",
+      "Previous Year Question Paper (PYQ)": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&auto=format&fit=crop&q=80",
+      "Other": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&auto=format&fit=crop&q=80"
+    };
+
+    const CATEGORY_EMOJIS = {
+      "Notes": "📝",
+      "Calculator": "🧮",
+      "Textbook": "📚",
+      "Previous Year Question Paper (PYQ)": "📄",
+      "Other": "📦"
+    };
+
+    async function registerUser(email, password, name, college, city, state) {
+      if (isDemoMode) {
+        const mockUid = "demo_user_" + Math.random().toString(36).substring(2, 9);
+        const mockUser = { uid: mockUid, email };
+        const mockProf = { name, college, city: city || "", state: state || "", email, createdAt: new Date().toISOString() };
+        localStorage.setItem(DEMO_USER_KEY, JSON.stringify({ user: mockUser, profile: mockProf }));
+        currentUser = mockUser;
+        userProfile = mockProf;
+        onAuthStateChangedHandler(currentUser, userProfile);
+        return { user: mockUser, profile: mockProf };
+      }
+
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      const profileData = { name, college, city: city || "", state: state || "", email, createdAt: new Date().toISOString() };
+
+      await setDoc(doc(db, "users", user.uid), profileData);
+      currentUser = user;
+      userProfile = profileData;
+      onAuthStateChangedHandler(currentUser, userProfile);
+      return { user, profile: profileData };
+    }
+
+    async function loginUser(email, password) {
+      if (isDemoMode) {
+        const existing = localStorage.getItem(DEMO_USER_KEY);
+        let mockUser, mockProf;
+        if (existing) {
+          const parsed = JSON.parse(existing);
+          mockUser = parsed.user;
+          mockProf = parsed.profile;
+        } else {
+          mockUser = { uid: "demo_user_123", email };
+          mockProf = { name: email.split("@")[0] || "Student", college: "State University", email, createdAt: new Date().toISOString() };
+        }
+        localStorage.setItem(DEMO_USER_KEY, JSON.stringify({ user: mockUser, profile: mockProf }));
+        currentUser = mockUser;
+        userProfile = mockProf;
+        onAuthStateChangedHandler(currentUser, userProfile);
+        return { user: mockUser, profile: mockProf };
+      }
+
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      const docSnap = await getDoc(doc(db, "users", user.uid));
+      const profile = docSnap.exists() ? docSnap.data() : { name: user.email.split("@")[0], college: "Campus", email: user.email };
+
+      currentUser = user;
+      userProfile = profile;
+      onAuthStateChangedHandler(currentUser, userProfile);
+      return { user, profile };
+    }
+
+    async function resetPassword(email) {
+      if (isDemoMode) return true;
+      await sendPasswordResetEmail(auth, email);
+      return true;
+    }
+
+    async function logoutUser() {
+      if (isDemoMode) {
+        localStorage.removeItem(DEMO_USER_KEY);
+        currentUser = null;
+        userProfile = null;
+        onAuthStateChangedHandler(null, null);
+        return;
+      }
+
+      await signOut(auth);
+      currentUser = null;
+      userProfile = null;
+      onAuthStateChangedHandler(null, null);
+    }
+
+    function initAuth() {
+      if (isDemoMode) {
+        const existing = localStorage.getItem(DEMO_USER_KEY);
+        if (existing) {
+          try {
+            const parsed = JSON.parse(existing);
+            currentUser = parsed.user;
+            userProfile = parsed.profile;
+            onAuthStateChangedHandler(currentUser, userProfile);
+          } catch (e) {
+            onAuthStateChangedHandler(null, null);
+          }
+        } else {
+          onAuthStateChangedHandler(null, null);
+        }
+        return;
+      }
+
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          currentUser = user;
+          try {
+            const docSnap = await getDoc(doc(db, "users", user.uid));
+            userProfile = docSnap.exists() ? docSnap.data() : { name: user.email.split("@")[0], college: "Campus", email: user.email };
+          } catch (e) {
+            userProfile = { name: user.email.split("@")[0], college: "Campus", email: user.email };
+          }
+          onAuthStateChangedHandler(currentUser, userProfile);
+        } else {
+          currentUser = null;
+          userProfile = null;
+          onAuthStateChangedHandler(null, null);
+        }
+      });
+    }
+
+    function onAuthStateChangedHandler(user, profile) {
+      if (user) {
+        updateUserNavChip(profile || user);
+        showNav(true);
+        if (currentView === "auth") {
+          navigateTo("marketplace");
+        }
+        initMarketplaceListener();
+        subscribeToUserChats();
+      } else {
+        showNav(false);
+        navigateTo("auth");
+      }
+    }
+
+    function initMarketplaceListener() {
+      if (unsubscribeMarketplace) unsubscribeMarketplace();
+
+      if (isDemoMode) {
+        loadDemoListings();
+        return;
+      }
+
+      try {
+        const itemsRef = collection(db, "items");
+        const q = query(itemsRef, orderBy("createdAt", "desc"));
+
+        unsubscribeMarketplace = onSnapshot(q, (snapshot) => {
+          allListings = snapshot.docs.map(docSnap => ({
+            id: docSnap.id,
+            ...docSnap.data()
+          }));
+          renderListings();
+        }, (err) => {
+          loadDemoListings();
+        });
+      } catch (err) {
+        loadDemoListings();
+      }
+    }
+
+    function getFilteredListings() {
+      return allListings.filter(item => {
+        if (activeCategory !== "All" && item.category !== activeCategory) return false;
+        if (activeStatusFilter === "available" && item.status === "sold") return false;
+        if (activeStatusFilter === "mine" && item.sellerId !== currentUser?.uid) return false;
+
+        if (activeSearchQuery.trim() !== "") {
+          const q = activeSearchQuery.toLowerCase();
+          const titleMatch = item.title ? item.title.toLowerCase().includes(q) : false;
+          const descMatch = item.description ? item.description.toLowerCase().includes(q) : false;
+          return titleMatch || descMatch;
+        }
+        return true;
+      });
+    }
+
+    async function createListing(itemData) {
+      if (!currentUser) throw new Error("You must be logged in to post an item.");
+
+      const newListing = {
+        title: itemData.title.trim(),
+        category: itemData.category,
+        description: itemData.description.trim(),
+        price: parseFloat(itemData.price) || 0,
+        sellerId: currentUser.uid,
+        sellerName: userProfile ? userProfile.name : (currentUser.email.split("@")[0]),
+        sellerCollege: userProfile ? userProfile.college : "Campus Peer",
+        status: "available",
+        imageUrl: itemData.imageUrl ? itemData.imageUrl.trim() : (CATEGORY_PLACEHOLDERS[itemData.category] || CATEGORY_PLACEHOLDERS["Other"]),
+        createdAt: new Date().toISOString()
+      };
+
+      if (isDemoMode) {
+        const demoItems = getSavedDemoItems();
+        const mockId = "item_" + Date.now();
+        const fullItem = { id: mockId, ...newListing };
+        demoItems.unshift(fullItem);
+        saveDemoItems(demoItems);
+        allListings = demoItems;
+        renderListings();
+        return fullItem;
+      }
+
+      const docRef = await addDoc(collection(db, "items"), newListing);
+      return { id: docRef.id, ...newListing };
+    }
+
+    async function toggleListingStatus(itemId, newStatus) {
+      if (isDemoMode) {
+        const demoItems = getSavedDemoItems();
+        const item = demoItems.find(i => i.id === itemId);
+        if (item) {
+          item.status = newStatus;
+          saveDemoItems(demoItems);
+          allListings = demoItems;
+          renderListings();
+        }
+        return;
+      }
+
+      const itemRef = doc(db, "items", itemId);
+      await updateDoc(itemRef, { status: newStatus });
+    }
+
+    function renderListings() {
+      const gridEl = document.getElementById("listings-grid");
+      const countEl = document.getElementById("results-count-text");
+      if (!gridEl) return;
+
+      const items = getFilteredListings();
+
+      if (countEl) {
+        countEl.textContent = `Showing ${items.length} ${items.length === 1 ? 'item' : 'items'}`;
+      }
+
+      if (items.length === 0) {
+        gridEl.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:3rem; margin-bottom:0.5rem;">🔍</div>
+            <h3>No listings found</h3>
+            <p>Try adjusting your search criteria or category filter, or post the first item!</p>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = items.map(item => {
+        const isSold = item.status === "sold";
+        const formattedPrice = item.price === 0 ? "FREE" : `$${item.price.toFixed(2)}`;
+        const categoryEmoji = CATEGORY_EMOJIS[item.category] || "📦";
+        const postTime = formatRelativeTime(item.createdAt);
+
+        return `
+          <div class="listing-card ${isSold ? 'sold-card' : ''}" data-item-id="${item.id}">
+            <div class="card-tag-row">
+              <span class="category-badge">${categoryEmoji} ${escapeHtml(item.category)}</span>
+              <span class="status-pill ${isSold ? 'sold' : 'available'}">${isSold ? 'SOLD' : 'AVAILABLE'}</span>
+            </div>
+
+            <div class="card-media">
+              <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" class="card-img" onerror="this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80'">
+              <div class="stamped-price">${formattedPrice}</div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <p class="card-desc">${escapeHtml(item.description)}</p>
+              
+              <div class="card-footer">
+                <span class="seller-link">👤 ${escapeHtml(item.sellerName)}</span>
+                <span class="card-time">${postTime}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      gridEl.querySelectorAll('.listing-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const itemId = card.getAttribute('data-item-id');
+          const targetItem = allListings.find(i => i.id === itemId);
+          if (targetItem) openItemDetailModal(targetItem);
+        });
+      });
+    }
+
+    function getChatId(uid1, uid2) {
+      const sorted = [uid1, uid2].sort();
+      return `${sorted[0]}_${sorted[1]}`;
+    }
+
+    async function getOrCreateConversation(sellerId, sellerName, itemTitle, itemId) {
+      if (!currentUser) throw new Error("You must be logged in to send messages.");
+      if (currentUser.uid === sellerId) throw new Error("You cannot message yourself.");
+
+      const chatId = getChatId(currentUser.uid, sellerId);
+      const myName = userProfile ? userProfile.name : (currentUser.email.split("@")[0]);
+
+      const chatData = {
+        chatId: chatId,
+        participants: [currentUser.uid, sellerId],
+        participantNames: {
+          [currentUser.uid]: myName,
+          [sellerId]: sellerName || "Seller"
+        },
+        lastMessage: `Inquired about: ${itemTitle}`,
+        lastMessageTime: new Date().toISOString(),
+        lastSenderId: currentUser.uid,
+        lastReadBy: [currentUser.uid],
+        lastItemTitle: itemTitle,
+        lastItemId: itemId || ""
+      };
+
+      if (isDemoMode) {
+        let chats = getDemoChats();
+        let existing = chats.find(c => c.chatId === chatId);
+        if (!existing) {
+          chats.unshift(chatData);
+          saveDemoChats(chats);
+        }
+        return chatData;
+      }
+
+      const chatDocRef = doc(db, "chats", chatId);
+      const docSnap = await getDoc(chatDocRef);
+
+      if (!docSnap.exists()) {
+        await setDoc(chatDocRef, chatData);
+      } else {
+        await updateDoc(chatDocRef, {
+          lastItemTitle: itemTitle,
+          lastItemId: itemId || ""
+        });
+      }
+
+      return { chatId, ...docSnap.exists() ? docSnap.data() : chatData };
+    }
+
+    function subscribeToUserChats() {
+      if (unsubscribeChats) unsubscribeChats();
+      if (!currentUser) return;
+
+      if (isDemoMode) {
+        loadDemoUserChats();
+        return;
+      }
+
+      try {
+        const chatsRef = collection(db, "chats");
+        const q = query(
+          chatsRef, 
+          where("participants", "array-contains", currentUser.uid),
+          orderBy("lastMessageTime", "desc")
+        );
+
+        unsubscribeChats = onSnapshot(q, (snapshot) => {
+          userConversations = snapshot.docs.map(docSnap => ({
+            id: docSnap.id,
+            ...docSnap.data()
+          }));
+          renderChatList();
+        }, (err) => {
+          loadDemoUserChats();
+        });
+      } catch (err) {
+        loadDemoUserChats();
+      }
+    }
+
+    function subscribeToMessages(chatId) {
+      if (unsubscribeMessages) unsubscribeMessages();
+
+      if (isDemoMode) {
+        loadDemoMessages(chatId);
+        return;
+      }
+
+      try {
+        const messagesRef = collection(db, "chats", chatId, "messages");
+        const q = query(messagesRef, orderBy("timestamp", "asc"));
+
+        unsubscribeMessages = onSnapshot(q, (snapshot) => {
+          const msgs = snapshot.docs.map(docSnap => ({
+            id: docSnap.id,
+            ...docSnap.data()
+          }));
+          renderMessagesThread(msgs);
+        });
+      } catch (err) {
+        loadDemoMessages(chatId);
+      }
+    }
+
+    async function sendMessage(chatId, text) {
+      if (!currentUser) throw new Error("Logged in user required");
+      if (!text || !text.trim()) return;
+
+      const msgText = text.trim();
+      const timestamp = new Date().toISOString();
+      const msgData = { senderId: currentUser.uid, text: msgText, timestamp };
+
+      if (isDemoMode) {
+        let msgs = getDemoMessages(chatId);
+        msgs.push({ id: "msg_" + Date.now(), ...msgData });
+        saveDemoMessages(chatId, msgs);
+
+        let chats = getDemoChats();
+        let chatObj = chats.find(c => c.chatId === chatId);
+        if (chatObj) {
+          chatObj.lastMessage = msgText;
+          chatObj.lastMessageTime = timestamp;
+          chatObj.lastSenderId = currentUser.uid;
+          chatObj.lastReadBy = [currentUser.uid];
+          saveDemoChats(chats);
+        }
+        renderMessagesThread(msgs);
+        subscribeToUserChats();
+        return;
+      }
+
+      await addDoc(collection(db, "chats", chatId, "messages"), msgData);
+      await updateDoc(doc(db, "chats", chatId), {
+        lastMessage: msgText,
+        lastMessageTime: timestamp,
+        lastSenderId: currentUser.uid,
+        lastReadBy: [currentUser.uid]
+      });
+    }
+
+    function renderChatList() {
+      const containerEl = document.getElementById("chat-list");
+      const badgeEl = document.getElementById("unread-badge");
+      const countBadgeEl = document.getElementById("conversation-count-badge");
+      if (!containerEl) return;
+
+      let unreadTotal = 0;
+
+      if (!userConversations || userConversations.length === 0) {
+        containerEl.innerHTML = `
+          <div style="padding:2rem 1rem; text-align:center; color:var(--text-muted);">
+            <div style="font-size:2rem; margin-bottom:0.4rem;">💬</div>
+            <p>No conversations yet.</p>
+            <p style="font-size:0.75rem; margin-top:0.25rem;">Browse items and click "Message Seller" to start a chat!</p>
+          </div>
+        `;
+        if (countBadgeEl) countBadgeEl.textContent = "0 chats";
+        if (badgeEl) badgeEl.classList.add('hidden');
+        return;
+      }
+
+      if (countBadgeEl) {
+        countBadgeEl.textContent = `${userConversations.length} ${userConversations.length === 1 ? 'chat' : 'chats'}`;
+      }
+
+      containerEl.innerHTML = userConversations.map(chat => {
+        const myUid = currentUser ? currentUser.uid : "";
+        const otherUid = chat.participants ? chat.participants.find(id => id !== myUid) : "other";
+        const otherName = (chat.participantNames && chat.participantNames[otherUid]) || "Student Peer";
+        const isActive = chat.chatId === currentActiveChatId;
+        const isUnread = chat.lastSenderId !== myUid && (!chat.lastReadBy || !chat.lastReadBy.includes(myUid));
+        if (isUnread) unreadTotal++;
+
+        const avatarInitial = (otherName.charAt(0) || "S").toUpperCase();
+        const timeFormatted = formatMessageTime(chat.lastMessageTime);
+
+        return `
+          <div class="chat-item ${isActive ? 'active' : ''} ${isUnread ? 'unread' : ''}" data-chat-id="${chat.chatId}">
+            <div class="user-avatar">${avatarInitial}</div>
+            <div class="chat-item-meta">
+              <div class="chat-item-top">
+                <span class="chat-item-name">${escapeHtml(otherName)}</span>
+                <span class="chat-item-time">${timeFormatted}</span>
+              </div>
+              <div class="chat-item-subject">Re: ${escapeHtml(chat.lastItemTitle || 'Item')}</div>
+              <div class="chat-item-preview">${escapeHtml(chat.lastMessage || '')}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (badgeEl) {
+        if (unreadTotal > 0) {
+          badgeEl.textContent = unreadTotal;
+          badgeEl.classList.remove('hidden');
+        } else {
+          badgeEl.classList.add('hidden');
+        }
+      }
+
+      containerEl.querySelectorAll('.chat-item').forEach(itemEl => {
+        itemEl.addEventListener('click', () => {
+          const cId = itemEl.getAttribute('data-chat-id');
+          const selected = userConversations.find(c => c.chatId === cId);
+          if (selected) selectConversation(selected);
+        });
+      });
+    }
+
+    function selectConversation(conversation) {
+      currentActiveChatId = conversation.chatId;
+
+      document.getElementById("no-chat-selected").classList.add("hidden");
+      document.getElementById("active-chat-window").classList.remove("hidden");
+
+      const sidebar = document.getElementById("inbox-sidebar");
+      const chatMain = document.getElementById("chat-main");
+      if (window.innerWidth <= 768) {
+        sidebar.classList.add("mobile-hidden");
+        chatMain.classList.remove("mobile-hidden");
+      }
+
+      const myUid = currentUser ? currentUser.uid : "";
+      const otherUid = conversation.participants ? conversation.participants.find(id => id !== myUid) : "other";
+      const otherName = (conversation.participantNames && conversation.participantNames[otherUid]) || "Seller";
+
+      document.getElementById("chat-other-avatar").textContent = (otherName.charAt(0) || "S").toUpperCase();
+      document.getElementById("chat-other-name").textContent = otherName;
+      document.getElementById("chat-item-context").textContent = `Re: ${conversation.lastItemTitle || 'Item'}`;
+
+      subscribeToMessages(conversation.chatId);
+      renderChatList();
+    }
+
+    function renderMessagesThread(messages) {
+      const containerEl = document.getElementById("messages-thread");
+      if (!containerEl) return;
+
+      if (!messages || messages.length === 0) {
+        containerEl.innerHTML = `
+          <div style="text-align:center; color:var(--text-muted); margin:auto;">
+            <p>This is the start of your direct conversation.</p>
+            <p style="font-size:0.75rem;">Send a friendly greeting to start chatting!</p>
+          </div>
+        `;
+        return;
+      }
+
+      const myUid = currentUser ? currentUser.uid : "";
+
+      containerEl.innerHTML = messages.map(msg => {
+        const isSentByMe = msg.senderId === myUid;
+        const timeStr = formatShortTime(msg.timestamp);
+
+        return `
+          <div class="msg-bubble ${isSentByMe ? 'sent' : 'received'}">
+            <div class="msg-text">${escapeHtml(msg.text)}</div>
+            <span class="msg-timestamp">${timeStr}</span>
+          </div>
+        `;
+      }).join('');
+
+      containerEl.scrollTop = containerEl.scrollHeight;
+    }
+
+    function navigateTo(viewName) {
+      currentView = viewName;
+      const authView = document.getElementById("auth-view");
+      const marketView = document.getElementById("marketplace-view");
+      const msgsView = document.getElementById("messages-view");
+      const navMarketBtn = document.getElementById("nav-marketplace-btn");
+      const navMsgsBtn = document.getElementById("nav-messages-btn");
+
+      authView.classList.add("hidden");
+      marketView.classList.add("hidden");
+      msgsView.classList.add("hidden");
+
+      navMarketBtn.classList.remove("active");
+      navMsgsBtn.classList.remove("active");
+
+      if (viewName === "auth") {
+        authView.classList.remove("hidden");
+      } else if (viewName === "marketplace") {
+        marketView.classList.remove("hidden");
+        navMarketBtn.classList.add("active");
+      } else if (viewName === "messages") {
+        msgsView.classList.remove("hidden");
+        navMsgsBtn.classList.add("active");
+      }
+    }
+
+    function showNav(visible) {
+      const mainNav = document.getElementById("main-nav");
+      if (visible) mainNav.classList.remove("hidden");
+      else mainNav.classList.add("hidden");
+    }
+
+    function updateUserNavChip(profile) {
+      const nameEl = document.getElementById("user-display-name");
+      const collegeEl = document.getElementById("user-display-college");
+      const avatarEl = document.getElementById("user-avatar-initials");
+
+      const name = profile.name || profile.email || "Student";
+      const college = profile.college || "Campus";
+
+      nameEl.textContent = name;
+      collegeEl.textContent = college;
+      avatarEl.textContent = (name.charAt(0) || "U").toUpperCase();
+    }
+
+    function openModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.remove("hidden");
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.add("hidden");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const toast = document.createElement("div");
+      toast.className = `toast ${type === "error" ? "toast-error" : type === "success" ? "toast-success" : ""}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.3s ease";
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function openItemDetailModal(item) {
+      selectedDetailItem = item;
+      document.getElementById("detail-category-badge").textContent = item.category;
+      document.getElementById("detail-image").src = item.imageUrl;
+      document.getElementById("detail-price-tag").textContent = item.price === 0 ? "FREE" : `$${item.price.toFixed(2)}`;
+      document.getElementById("detail-title").textContent = item.title;
+      document.getElementById("detail-seller-avatar").textContent = (item.sellerName ? item.sellerName.charAt(0) : "S").toUpperCase();
+      document.getElementById("detail-seller-name").textContent = item.sellerName || "Campus Peer";
+      document.getElementById("detail-status-badge").textContent = item.status === "sold" ? "Status: SOLD" : "Status: Available";
+      document.getElementById("detail-description").textContent = item.description;
+      document.getElementById("detail-post-date").textContent = `Posted on ${new Date(item.createdAt).toLocaleDateString()} by ${item.sellerName}`;
+
+      const actionsContainer = document.getElementById("detail-actions-container");
+      actionsContainer.innerHTML = "";
+
+      const isMyListing = currentUser && currentUser.uid === item.sellerId;
+      if (isMyListing) {
+        const isSold = item.status === "sold";
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = isSold ? "btn btn-accent btn-block" : "btn btn-outline btn-block";
+        toggleBtn.textContent = isSold ? "Mark as Available Again" : "Mark as Sold";
+        toggleBtn.addEventListener("click", async () => {
+          try {
+            await toggleListingStatus(item.id, isSold ? "available" : "sold");
+            showToast(isSold ? "Listing available again!" : "Listing marked as sold!", "success");
+            closeModal("item-detail-modal");
+          } catch (err) {
+            showToast("Could not update status.", "error");
+          }
+        });
+        actionsContainer.appendChild(toggleBtn);
+      } else {
+        const msgBtn = document.createElement("button");
+        msgBtn.type = "button";
+        msgBtn.className = "btn btn-accent btn-block";
+        msgBtn.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          Message Seller
+        `;
+        msgBtn.addEventListener("click", async () => {
+          closeModal("item-detail-modal");
+          try {
+            const conversation = await getOrCreateConversation(item.sellerId, item.sellerName, item.title, item.id);
+            navigateTo("messages");
+            selectConversation(conversation);
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        });
+        actionsContainer.appendChild(msgBtn);
+      }
+
+      openModal("item-detail-modal");
+    }
+
+    function setupEvents() {
+      document.getElementById("brand-logo").addEventListener("click", () => {
+        if (currentUser) navigateTo("marketplace");
+      });
+
+      document.getElementById("nav-marketplace-btn").addEventListener("click", () => navigateTo("marketplace"));
+      document.getElementById("nav-messages-btn").addEventListener("click", () => navigateTo("messages"));
+      document.getElementById("logout-btn").addEventListener("click", async () => {
+        await logoutUser();
+        showToast("Logged out successfully.", "success");
+      });
+
+      document.getElementById("open-sell-modal-btn").addEventListener("click", () => openModal("sell-item-modal"));
+
+      // Auth Tabs & Forms
+      const tabLogin = document.getElementById("tab-login-btn");
+      const tabSignup = document.getElementById("tab-signup-btn");
+      const loginForm = document.getElementById("login-form");
+      const signupForm = document.getElementById("signup-form");
+
+      tabLogin.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        tabLogin.classList.add("active");
+        tabSignup.classList.remove("active");
+        loginForm.classList.remove("hidden");
+        signupForm.classList.add("hidden");
+      });
+
+      tabSignup.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        tabSignup.classList.add("active");
+        tabLogin.classList.remove("active");
+        signupForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+      });
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+        const btn = document.getElementById("login-submit-btn");
+
+        try {
+          btn.disabled = true;
+          btn.textContent = "Authenticating...";
+          await loginUser(email, password);
+          showToast("Welcome back to Campus Market!", "success");
+        } catch (err) {
+          showToast(getAuthErrorMessage(err), "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Log In to Campus Market";
+        }
+      });
+
+    const INDIA_DATA = {
+      "Telangana": {
+        "Hyderabad": [
+          "IIT Hyderabad",
+          "IIIT Hyderabad",
+          "Osmania University (OU)",
+          "BITS Pilani - Hyderabad Campus",
+          "JNTU Hyderabad",
+          "CBIT (Chaitanya Bharathi Institute of Technology)",
+          "Vasavi College of Engineering",
+          "VNR Vignana Jyothi Institute (VNRVJIET)",
+          "Gokaraju Rangaraju Institute (GRIET)",
+          "Mahindra University"
+        ],
+        "Warangal": [
+          "NIT Warangal",
+          "Kakatiya University",
+          "SR Engineering College",
+          "KITS Warangal"
+        ],
+        "Karimnagar": [
+          "Satavahana University",
+          "Trinity College of Engineering"
+        ]
+      },
+      "Karnataka": {
+        "Bengaluru": [
+          "IISc Bangalore",
+          "RV College of Engineering (RVCE)",
+          "BMS College of Engineering",
+          "MS Ramaiah Institute of Technology (MSRIT)",
+          "PES University",
+          "Christ University",
+          "Dayananda Sagar College of Engineering",
+          "Bangalore University"
+        ],
+        "Mysuru": [
+          "National Institute of Engineering (NIE)",
+          "SJCE Mysuru (JSS Science & Tech Univ)",
+          "University of Mysore"
+        ],
+        "Mangaluru": [
+          "NITK Surathkal",
+          "Manipal Institute of Technology (MAHE)",
+          "St. Aloysius College"
+        ]
+      },
+      "Maharashtra": {
+        "Mumbai": [
+          "IIT Bombay",
+          "Veermata Jijabai Technological Institute (VJTI)",
+          "Institute of Chemical Technology (ICT)",
+          "St. Xavier's College, Mumbai",
+          "NMIMS Mumbai",
+          "University of Mumbai",
+          "K. J. Somaiya College of Engineering"
+        ],
+        "Pune": [
+          "COEP Technological University (COEP Pune)",
+          "Symbiosis International University",
+          "MIT World Peace University (MIT-WPU)",
+          "Savitribai Phule Pune University (SPPU)",
+          "Vishwakarma Institute of Technology (VIT Pune)",
+          "PICT Pune"
+        ],
+        "Nagpur": [
+          "VNIT Nagpur",
+          "RTM Nagpur University",
+          "Ramdeobaba College of Engineering"
+        ]
+      },
+      "Tamil Nadu": {
+        "Chennai": [
+          "IIT Madras",
+          "Anna University (CEG / MIT Campus)",
+          "SRM Institute of Science and Technology",
+          "VIT Chennai",
+          "Loyola College",
+          "SSN College of Engineering"
+        ],
+        "Coimbatore": [
+          "PSG College of Technology",
+          "Coimbatore Institute of Technology (CIT)",
+          "Amrita Vishwa Vidyapeetham",
+          "Karunya University"
+        ],
+        "Tiruchirappalli": [
+          "NIT Trichy",
+          "Bharathidasan University"
+        ]
+      },
+      "Delhi NCR": {
+        "New Delhi": [
+          "IIT Delhi",
+          "Delhi Technological University (DTU)",
+          "Netaji Subhas University of Technology (NSUT)",
+          "Jawaharlal Nehru University (JNU)",
+          "University of Delhi (DU - SRCC, St. Stephen's, Hindu)",
+          "Jamia Millia Islamia",
+          "IIIT Delhi"
+        ],
+        "Noida": [
+          "Amity University Noida",
+          "Jaypee Institute of Information Tech (JIIT)",
+          "Bennett University"
+        ],
+        "Gurgaon": [
+          "MDI Gurgaon",
+          "Gurugram University",
+          "GD Goenka University"
+        ]
+      },
+      "West Bengal": {
+        "Kolkata": [
+          "Jadavpur University",
+          "St. Xavier's College Kolkata",
+          "University of Calcutta",
+          "IIEST Shibpur",
+          "Heritage Institute of Technology",
+          "IIM Calcutta"
+        ],
+        "Kharagpur / Durgapur": [
+          "IIT Kharagpur",
+          "NIT Durgapur"
+        ]
+      },
+      "Gujarat": {
+        "Ahmedabad / Gandhinagar": [
+          "IIT Gandhinagar",
+          "Nirma University",
+          "IIM Ahmedabad",
+          "DA-IICT (Dhirubhai Ambani Institute)",
+          "Gujarat Technological University (GTU)",
+          "L.D. College of Engineering"
+        ],
+        "Surat / Vadodara": [
+          "SVNIT Surat",
+          "MS University Vadodara"
+        ]
+      },
+      "Uttar Pradesh": {
+        "Kanpur": [
+          "IIT Kanpur",
+          "HBTU Kanpur"
+        ],
+        "Lucknow": [
+          "IIM Lucknow",
+          "Dr. A.P.J. Abdul Kalam Technical Univ (AKTU)",
+          "Lucknow University"
+        ],
+        "Varanasi / Prayagraj": [
+          "IIT (BHU) Varanasi",
+          "MNNIT Allahabad (Prayagraj)",
+          "Banaras Hindu University (BHU)"
+        ]
+      },
+      "Kerala": {
+        "Thiruvananthapuram / Kochi": [
+          "IIT Palakkad",
+          "NIT Calicut",
+          "CUSAT Kochi",
+          "College of Engineering Trivandrum (CET)",
+          "IISER Thiruvananthapuram"
+        ]
+      },
+      "Punjab / Chandigarh": {
+        "Chandigarh / Punjab": [
+          "Punjab Engineering College (PEC)",
+          "Panjab University",
+          "IIT Ropar",
+          "Thapar Institute (TIET Patiala)",
+          "Chandigarh University"
+        ]
+      },
+      "Other State": {
+        "Other City": [
+          "Other College / University"
+        ]
+      }
+    };
+
+      const stateSelect = document.getElementById("signup-state");
+      const citySelect = document.getElementById("signup-city");
+      const collegeSelect = document.getElementById("signup-college");
+
+      if (stateSelect && citySelect && collegeSelect) {
+        const otherStateGroup = document.getElementById("other-state-group");
+        const otherStateInput = document.getElementById("signup-state-other");
+        const otherCityGroup = document.getElementById("other-city-group");
+        const otherCityInput = document.getElementById("signup-city-other");
+        const otherCollegeGroup = document.getElementById("other-college-group");
+        const otherCollegeInput = document.getElementById("signup-college-other");
+
+        stateSelect.addEventListener("change", (e) => {
+          const selectedState = e.target.value;
+
+          // Show/hide "Other State" text input
+          if (selectedState === "Other State") {
+            otherStateGroup.style.display = "block";
+            otherStateInput.required = true;
+            otherStateInput.focus();
+            // Lock city and college — user must type the state first
+            citySelect.innerHTML = '<option value="" disabled selected>-- Type your state above first --</option>';
+            citySelect.disabled = true;
+            collegeSelect.innerHTML = '<option value="" disabled selected>-- Select City First --</option>';
+            collegeSelect.disabled = true;
+            otherCityGroup.style.display = "none";
+            otherCityInput.value = "";
+            otherCollegeGroup.style.display = "none";
+            otherCollegeInput.value = "";
+            return;
+          } else {
+            otherStateGroup.style.display = "none";
+            otherStateInput.required = false;
+            otherStateInput.value = "";
+          }
+
+          const cityMap = INDIA_DATA[selectedState] || {};
+          const cities = Object.keys(cityMap).filter(c => c !== "Other City");
+
+          citySelect.innerHTML = '<option value="" disabled selected>-- Select City --</option>';
+          cities.forEach(c => {
+            const opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = c;
+            citySelect.appendChild(opt);
+          });
+          // Always add "Other City" option at the end
+          const otherOpt = document.createElement("option");
+          otherOpt.value = "Other City";
+          otherOpt.textContent = "✏️ Other City (type below)";
+          citySelect.appendChild(otherOpt);
+
+          citySelect.disabled = false;
+          collegeSelect.innerHTML = '<option value="" disabled selected>-- Select City First --</option>';
+          collegeSelect.disabled = true;
+
+          // Hide other inputs when state changes
+          otherCityGroup.style.display = "none";
+          otherCityInput.value = "";
+          otherCollegeGroup.style.display = "none";
+          otherCollegeInput.value = "";
+        });
+
+        citySelect.addEventListener("change", (e) => {
+          const selectedCity = e.target.value;
+
+          // Show/hide "Other City" text input
+          if (selectedCity === "Other City") {
+            otherCityGroup.style.display = "block";
+            otherCityInput.required = true;
+            otherCityInput.focus();
+          } else {
+            otherCityGroup.style.display = "none";
+            otherCityInput.required = false;
+            otherCityInput.value = "";
+          }
+
+          const selectedState = stateSelect.value;
+          const colleges = (INDIA_DATA[selectedState] && INDIA_DATA[selectedState][selectedCity]) || [];
+          const filteredColleges = colleges.filter(c => c !== "Other College / University");
+
+          collegeSelect.innerHTML = '<option value="" disabled selected>-- Select College / University --</option>';
+          filteredColleges.forEach(col => {
+            const opt = document.createElement("option");
+            opt.value = col;
+            opt.textContent = col;
+            collegeSelect.appendChild(opt);
+          });
+          // Always add "Other College" option at the end
+          const otherColOpt = document.createElement("option");
+          otherColOpt.value = "Other College / University";
+          otherColOpt.textContent = "✏️ Other College / University (type below)";
+          collegeSelect.appendChild(otherColOpt);
+
+          collegeSelect.disabled = false;
+
+          // Reset college other input when city changes
+          otherCollegeGroup.style.display = "none";
+          otherCollegeInput.value = "";
+          otherCollegeInput.required = false;
+        });
+
+        collegeSelect.addEventListener("change", (e) => {
+          if (e.target.value === "Other College / University") {
+            otherCollegeGroup.style.display = "block";
+            otherCollegeInput.required = true;
+            otherCollegeInput.focus();
+          } else {
+            otherCollegeGroup.style.display = "none";
+            otherCollegeInput.required = false;
+            otherCollegeInput.value = "";
+          }
+        });
+      }
+
+      signupForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("signup-name").value.trim();
+        const stateSelectVal = document.getElementById("signup-state").value;
+        const citySelectVal = document.getElementById("signup-city").value;
+        const collegeSelectVal = document.getElementById("signup-college").value;
+        const otherStateVal = document.getElementById("signup-state-other") ? document.getElementById("signup-state-other").value.trim() : "";
+        const otherCityVal = document.getElementById("signup-city-other") ? document.getElementById("signup-city-other").value.trim() : "";
+        const otherCollegeVal = document.getElementById("signup-college-other") ? document.getElementById("signup-college-other").value.trim() : "";
+
+        // Use custom typed values if "Other" was selected
+        const state = (stateSelectVal === "Other State") ? otherStateVal : stateSelectVal;
+        const city = (citySelectVal === "Other City") ? otherCityVal : citySelectVal;
+        const college = (collegeSelectVal === "Other College / University") ? otherCollegeVal : collegeSelectVal;
+
+        const email = document.getElementById("signup-email").value.trim();
+        const password = document.getElementById("signup-password").value;
+        const confirmPassword = document.getElementById("signup-confirm-password").value;
+        const btn = document.getElementById("signup-submit-btn");
+
+        if (!stateSelectVal) {
+          showToast("Please select your state in India.", "error");
+          return;
+        }
+
+        if (stateSelectVal === "Other State" && !otherStateVal) {
+          showToast("Please type your state name.", "error");
+          return;
+        }
+
+        if (stateSelectVal !== "Other State" && !citySelectVal) {
+          showToast("Please select your city.", "error");
+          return;
+        }
+
+        if (stateSelectVal === "Other State" && !otherCityVal) {
+          // For other state, city is also typed — skip the dropdown check
+        } else if (citySelectVal === "Other City" && !otherCityVal) {
+          showToast("Please type your city name.", "error");
+          return;
+        }
+
+        if (stateSelectVal !== "Other State" && !collegeSelectVal) {
+          showToast("Please select your college.", "error");
+          return;
+        }
+
+        if (collegeSelectVal === "Other College / University" && !otherCollegeVal) {
+          showToast("Please type your college / university name.", "error");
+          return;
+        }
+
+        const specialCharRegex = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/;
+        if (!specialCharRegex.test(password)) {
+          showToast("Password must contain at least one special character (e.g. @, #, $, !).", "error");
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          showToast("Passwords do not match. Please enter identical passwords.", "error");
+          return;
+        }
+
+        try {
+          btn.disabled = true;
+          btn.textContent = "Creating Account...";
+          await registerUser(email, password, name, college, city, state);
+          showToast("Account created successfully!", "success");
+        } catch (err) {
+          showToast(getAuthErrorMessage(err), "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Create Student Account";
+        }
+      });
+
+      document.getElementById("forgot-password-link").addEventListener("click", (e) => {
+        e.preventDefault();
+        openModal("reset-password-modal");
+      });
+
+      document.getElementById("reset-password-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("reset-email").value.trim();
+        try {
+          await resetPassword(email);
+          showToast("Password reset link sent to your email!", "success");
+          closeModal("reset-password-modal");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      });
+
+      const searchInput = document.getElementById("search-input");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+
+      searchInput.addEventListener("input", (e) => {
+        activeSearchQuery = e.target.value;
+        if (activeSearchQuery.trim()) clearSearchBtn.classList.remove("hidden");
+        else clearSearchBtn.classList.add("hidden");
+        renderListings();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        activeSearchQuery = "";
+        clearSearchBtn.classList.add("hidden");
+        renderListings();
+      });
+
+      const chipsContainer = document.getElementById("category-chips");
+      chipsContainer.addEventListener("click", (e) => {
+        if (e.target.classList.contains("chip")) {
+          chipsContainer.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+          e.target.classList.add("active");
+          activeCategory = e.target.getAttribute("data-category");
+          renderListings();
+        }
+      });
+
+      document.getElementById("status-filter-select").addEventListener("change", (e) => {
+        activeStatusFilter = e.target.value;
+        renderListings();
+      });
+
+      document.getElementById("sell-item-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const title = document.getElementById("item-title").value;
+        const category = document.getElementById("item-category").value;
+        const price = document.getElementById("item-price").value;
+        const description = document.getElementById("item-description").value;
+        const imageUrl = document.getElementById("item-image-url").value;
+        const btn = document.getElementById("submit-item-btn");
+
+        try {
+          btn.disabled = true;
+          btn.textContent = "Publishing...";
+          await createListing({ title, category, price, description, imageUrl });
+          showToast("Item listed on Campus Market!", "success");
+          document.getElementById("sell-item-form").reset();
+          closeModal("sell-item-modal");
+        } catch (err) {
+          showToast(err.message, "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Publish Listing";
+        }
+      });
+
+      document.getElementById("mobile-back-to-inbox-btn").addEventListener("click", () => {
+        document.getElementById("inbox-sidebar").classList.remove("mobile-hidden");
+        document.getElementById("chat-main").classList.add("mobile-hidden");
+      });
+
+      document.getElementById("send-message-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const inputEl = document.getElementById("message-input");
+        const msgText = inputEl.value;
+        if (!currentActiveChatId || !msgText.trim()) return;
+
+        try {
+          inputEl.value = "";
+          await sendMessage(currentActiveChatId, msgText);
+        } catch (err) {
+          showToast("Failed to send message", "error");
+        }
+      });
+
+      document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          closeModal(btn.getAttribute("data-close-modal"));
+        });
+      });
+
+      document.getElementById("firebase-config-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const apiKey = document.getElementById("cfg-apiKey").value.trim();
+        const authDomain = document.getElementById("cfg-authDomain").value.trim();
+        const projectId = document.getElementById("cfg-projectId").value.trim();
+
+        localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify({
+          apiKey, authDomain, projectId,
+          storageBucket: `${projectId}.appspot.com`,
+          messagingSenderId: "123456789012",
+          appId: `1:123456789012:web:custom`
+        }));
+        window.location.reload();
+      });
+
+      document.getElementById("open-config-modal-btn").addEventListener("click", () => openModal("firebase-config-modal"));
+      document.getElementById("cfg-use-demo-btn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_CONFIG_KEY);
+        window.location.reload();
+      });
+
+      setupBanner();
+    }
+
+    function setupBanner() {
+      const bannerText = document.getElementById("firebase-status-text");
+      if (!bannerText) return;
+      if (isFirebaseConfigured()) {
+        bannerText.textContent = "Connected to Live Cloud Firestore.";
+      } else {
+        bannerText.textContent = "Running in Sandbox/Demo mode. Click 'Configure Firebase' to enter your keys.";
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function formatRelativeTime(dateStr) {
+      if (!dateStr) return 'Recently';
+      const date = new Date(dateStr);
+      const diffSec = Math.floor((new Date() - date) / 1000);
+      if (diffSec < 60) return 'Just now';
+      if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+      if (diffSec < 86400) return `${Math.floor(diffSec / 86400)}h ago`;
+      return `${Math.floor(diffSec / 86400)}d ago`;
+    }
+
+    function formatMessageTime(dateStr) {
+      if (!dateStr) return '';
+      const date = new Date(dateStr);
+      const now = new Date();
+      if (date.toDateString() === now.toDateString()) {
+        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+      return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+    }
+
+    function formatShortTime(dateStr) {
+      if (!dateStr) return '';
+      return new Date(dateStr).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function getAuthErrorMessage(err) {
+      if (!err || !err.code) return err.message || "Authentication failed.";
+      switch (err.code) {
+        case "auth/email-already-in-use": return "An account with this email already exists.";
+        case "auth/invalid-email": return "Please enter a valid campus email address.";
+        case "auth/weak-password": return "Password must be at least 6 characters long.";
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+        case "auth/invalid-credential": return "Invalid email or password.";
+        default: return err.message;
+      }
+    }
+
+    function getSavedDemoItems() {
+      const saved = localStorage.getItem(DEMO_ITEMS_KEY);
+      if (saved) {
+        try { return JSON.parse(saved); } catch(e) {}
+      }
+      const sampleItems = [
+        {
+          id: "item_1",
+          title: "TI-84 Plus CE Graphing Calculator (Mint Condition)",
+          category: "Calculator",
+          description: "Used for 1 semester in Calculus. Comes with charging cable and original sliding plastic cover.",
+          price: 65,
+          sellerId: "seller_john",
+          sellerName: "John Doe",
+          sellerCollege: "Engineering Dept",
+          status: "available",
+          imageUrl: CATEGORY_PLACEHOLDERS["Calculator"],
+          createdAt: new Date(Date.now() - 3600000 * 4).toISOString()
+        },
+        {
+          id: "item_2",
+          title: "Organic Chemistry 8th Edition - Wade (Hardcover)",
+          category: "Textbook",
+          description: "Official textbook for CHEM 201/202. Minimal highlighting in chapters 1-3. Solutions manual included!",
+          price: 45,
+          sellerId: "seller_sarah",
+          sellerName: "Sarah Jenkins",
+          sellerCollege: "Pre-Med College",
+          status: "available",
+          imageUrl: CATEGORY_PLACEHOLDERS["Textbook"],
+          createdAt: new Date(Date.now() - 3600000 * 18).toISOString()
+        },
+        {
+          id: "item_3",
+          title: "CS101 Intro to Data Structures Handwritten Notes",
+          category: "Notes",
+          description: "Complete lecture summaries, algorithm diagrams, Big-O cheat sheets, and midterm review guides.",
+          price: 0,
+          sellerId: "seller_alex",
+          sellerName: "Alex Rivera",
+          sellerCollege: "Computer Science",
+          status: "available",
+          imageUrl: CATEGORY_PLACEHOLDERS["Notes"],
+          createdAt: new Date(Date.now() - 3600000 * 26).toISOString()
+        },
+        {
+          id: "item_4",
+          title: "Physics II Past 5 Year PYQs + Solved Answer Key",
+          category: "Previous Year Question Paper (PYQ)",
+          description: "Bound booklet containing solved previous year question papers from 2019-2023.",
+          price: 10,
+          sellerId: "seller_john",
+          sellerName: "John Doe",
+          sellerCollege: "Engineering Dept",
+          status: "available",
+          imageUrl: CATEGORY_PLACEHOLDERS["Previous Year Question Paper (PYQ)"],
+          createdAt: new Date(Date.now() - 3600000 * 48).toISOString()
+        }
+      ];
+      localStorage.setItem(DEMO_ITEMS_KEY, JSON.stringify(sampleItems));
+      return sampleItems;
+    }
+
+    function saveDemoItems(items) {
+      localStorage.setItem(DEMO_ITEMS_KEY, JSON.stringify(items));
+    }
+
+    function loadDemoListings() {
+      allListings = getSavedDemoItems();
+      renderListings();
+    }
+
+    function getDemoChats() {
+      const saved = localStorage.getItem(DEMO_CHATS_KEY);
+      if (saved) {
+        try { return JSON.parse(saved); } catch(e) {}
+      }
+      const defaultChats = [
+        {
+          chatId: getChatId("demo_user_123", "seller_john"),
+          participants: ["demo_user_123", "seller_john"],
+          participantNames: { "demo_user_123": "Student User", "seller_john": "John Doe" },
+          lastMessage: "Hi John, is the TI-84 calculator still available for pickup?",
+          lastMessageTime: new Date(Date.now() - 1800000).toISOString(),
+          lastSenderId: "demo_user_123",
+          lastReadBy: ["demo_user_123"],
+          lastItemTitle: "TI-84 Plus CE Graphing Calculator"
+        }
+      ];
+      localStorage.setItem(DEMO_CHATS_KEY, JSON.stringify(defaultChats));
+      return defaultChats;
+    }
+
+    function saveDemoChats(chats) {
+      localStorage.setItem(DEMO_CHATS_KEY, JSON.stringify(chats));
+    }
+
+    function loadDemoUserChats() {
+      userConversations = getDemoChats().filter(c => currentUser && c.participants.includes(currentUser.uid));
+      renderChatList();
+    }
+
+    function getDemoMessages(chatId) {
+      const saved = localStorage.getItem(DEMO_MSGS_PREFIX + chatId);
+      if (saved) {
+        try { return JSON.parse(saved); } catch(e) {}
+      }
+      const defaults = [
+        {
+          id: "msg_demo_1",
+          senderId: "demo_user_123",
+          text: "Hi John, is the TI-84 calculator still available for pickup?",
+          timestamp: new Date(Date.now() - 1800000).toISOString()
+        }
+      ];
+      localStorage.setItem(DEMO_MSGS_PREFIX + chatId, JSON.stringify(defaults));
+      return defaults;
+    }
+
+    function saveDemoMessages(chatId, msgs) {
+      localStorage.setItem(DEMO_MSGS_PREFIX + chatId, JSON.stringify(msgs));
+    }
+
+    function loadDemoMessages(chatId) {
+      renderMessagesThread(getDemoMessages(chatId));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setupEvents();
+      initAuth();
+    });
+  </script>
+</body>
+</html>
